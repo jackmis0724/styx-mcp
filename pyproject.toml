@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "styx-mcp"
+version = "0.2.0"
+description = "Styx — RE-native MCP tools: hexdump, disasm, strings, xref, ghidra, angr, deobfuscate"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Hex." }]
+keywords = ["reverse-engineering", "mcp", "binary-analysis", "capstone", "angr", "ghidra"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+    "Topic :: Software Development :: Disassemblers",
+]
+
+dependencies = [
+    "capstone>=5.0",
+]
+
+[project.optional-dependencies]
+angr = ["angr>=9.2"]
+pyghidra = ["pyghidra>=3.0"]
+all = ["styx-mcp[angr,pyghidra]"]
+
+[project.scripts]
+styx-mcp = "styx.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["styx", "styx.*"]
